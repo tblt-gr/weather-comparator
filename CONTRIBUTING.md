@@ -2,8 +2,9 @@
 
 ## Branches
 
-- Always branch from `dev`, never from `main`
-- Naming: `feat/short-description` or `fix/short-description`
+- `main` is the only long-lived branch; always branch from an up-to-date `main`
+- Never push to `main` directly; every change goes through a pull request
+- Naming: `feat/short-description`, `fix/short-description` or `chore/short-description`
 
 ## Commits
 
@@ -23,7 +24,8 @@ All commit messages in English.
 
 ## Pull Requests
 
-- Target branch: `dev` (never `main`)
+- Target branch: `main`
+- The `CI gate` check must be green and the branch up to date with `main`
 - Title follows conventional commit format
 - Link the related issue in the PR description
 
@@ -34,6 +36,30 @@ PRs are merged with **squash merge** only:
 ```bash
 gh pr merge <number> --squash --delete-branch
 ```
+
+## Releases
+
+The version in `package.json` is authoritative and must match the release tag. The repository
+owner releases from a clean, up-to-date `main`:
+
+```bash
+git switch main
+git pull --ff-only
+pnpm run release 1.13.13
+```
+
+After confirmation, `scripts/release.sh`:
+
+1. Opens a `chore/release-vX.Y.Z` pull request that bumps `package.json`.
+2. Waits for `CI gate`, then squash-merges the pull request.
+3. Waits for `CI gate` on the merged commit.
+4. Creates and pushes the signed tag `vX.Y.Z`.
+
+If the script stops after the merge, run it again with the same version: it resumes from step 3.
+
+The tag triggers the `Release` workflow, which checks that the tag matches `package.json`, that the
+commit belongs to `main` and that its `CI gate` succeeded, then publishes the GitHub release. Never
+create a release tag by hand and never move a published tag.
 
 ## Code style
 

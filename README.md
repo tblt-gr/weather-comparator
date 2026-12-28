@@ -112,6 +112,7 @@ The main route in `src/app/page.tsx` renders `WeatherDashboard` from
 | `pnpm lint`         | Run ESLint                     |
 | `pnpm test`         | Run the automated tests        |
 | `pnpm typecheck`    | Type-check with TypeScript     |
+| `pnpm run release`  | Release a version (owner only) |
 
 ## Tests
 

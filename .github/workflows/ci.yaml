@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ main, dev ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, dev ]
+    branches: [ main ]
 
 permissions:
   contents: read
@@ -92,3 +92,22 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  ci-gate:
+    name: CI gate
+    if: ${{ always() }}
+    needs: [lint, test, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require every check to succeed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then
+              echo "A required check finished with: $result"
+              exit 1
+            fi
+          done

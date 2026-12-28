@@ -2,7 +2,7 @@
   "name": "weather-comparator",
   "license": "MIT",
   "author": "tblt-gr",
-  "version": "1.13.8",
+  "version": "1.13.12",
   "private": true,
   "packageManager": "pnpm@11.4.0",
   "scripts": {
@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --import tsx --test \"src/**/*.test.ts\" \"src/**/*.test.tsx\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "release": "./scripts/release.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.6",

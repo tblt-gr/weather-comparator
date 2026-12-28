@@ -161,14 +161,15 @@ node --import tsx --test
 
 ## Git
 
-Branch from `dev`, never `main`.
+`main` is the only long-lived branch. Always branch from an up-to-date `main`, never push to it directly.
 
 Branch names:
 
 - `feat/...`
 - `fix/...`
+- `chore/...`
 
-PRs target `dev`. Squash only.
+PRs target `main` and need a green `CI gate`. Squash only.
 
 Use Conventional Commits in English:
 
