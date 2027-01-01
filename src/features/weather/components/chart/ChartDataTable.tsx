@@ -22,7 +22,7 @@ export function ChartDataTable({
   const { t } = useLocale();
 
   return (
-    <details className="group rounded-md border border-border/60 bg-muted/10 open:bg-muted/20">
+    <details className="group min-w-0 rounded-md border border-border/60 bg-muted/10 open:bg-muted/20">
       <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-foreground marker:text-muted-foreground hover:bg-muted/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none">
         {t["chart.dataTableToggle"]}
       </summary>
